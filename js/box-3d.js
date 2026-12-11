@@ -8,20 +8,19 @@ function labelTexture() {
   const c = document.createElement('canvas');
   c.width = 1024; c.height = 720;
   const g = c.getContext('2d');
-  g.fillStyle = '#2a2a2a'; g.fillRect(0, 0, c.width, c.height);
+  g.fillStyle = '#3a3a45'; g.fillRect(0, 0, c.width, c.height);
   // pill behind the name
   const pw = 860, ph = 120, px = (c.width - pw) / 2, py = 230;
-  g.fillStyle = '#5c5833';
-  roundRect(g, px, py, pw, ph, 16); g.fill();
   const tg = g.createLinearGradient(0, py, 0, py + ph);
-  tg.addColorStop(0, '#d9d4b8'); tg.addColorStop(0.5, '#fbf6dc'); tg.addColorStop(1, '#e8e2c3');
+  tg.addColorStop(0, '#e6e8ee'); tg.addColorStop(0.5, '#ffffff'); tg.addColorStop(1, '#d8dbe3');
   g.fillStyle = tg;
   g.font = '800 104px "Space Grotesk", Arial, sans-serif';
   g.textAlign = 'center'; g.textBaseline = 'middle';
   if ('letterSpacing' in g) g.letterSpacing = '6px';
   g.fillText('NEVERMISSED', c.width / 2, py + ph / 2 + 4);
   // red rule
-  g.fillStyle = '#b3261e'; g.fillRect(250, 395, 524, 8);
+  const lg = g.createLinearGradient(250, 0, 774, 0); lg.addColorStop(0, '#e8102e'); lg.addColorStop(0.5, '#f5a623'); lg.addColorStop(1, '#e8102e');
+  g.fillStyle = lg; g.fillRect(250, 395, 524, 8);
   // R AVOLUTION
   g.font = '700 46px "Space Grotesk", Arial, sans-serif';
   if ('letterSpacing' in g) g.letterSpacing = '22px';
