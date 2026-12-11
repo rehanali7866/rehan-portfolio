@@ -87,6 +87,14 @@
     .ov-ctas .btn-wa{background:var(--ink);color:var(--white)}
     .red .btn-secondary{border-color:rgba(244,246,251,.7);color:var(--white)}
     .red .btn-secondary:hover{background:rgba(255,255,255,.12)}
+    .ov-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+    .ov-link{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.12);border:1.5px solid rgba(244,246,251,.35);color:var(--white);text-decoration:none}
+    .ov-link:hover{background:rgba(255,255,255,.2)}
+    .ov-link b{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+    .ov-link span{font-size:15px;color:#ffe9ec}
+    .ov-faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .ov-legal{font-size:13px!important;color:#ffe9ec!important}
+    .ov-legal a{color:var(--white)}
     .ov-dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:40}
     .ov-dots a{width:10px;height:10px;border-radius:50%;background:rgba(21,18,15,.25);display:block}
     .ov-dots a.on{background:var(--red)}
@@ -141,7 +149,7 @@
 <main id="main" class="ov">
 
 <nav class="ov-dots" aria-label="Slides">
-  <a href="#s1" aria-label="Slide 1"></a><a href="#s2" aria-label="Slide 2"></a><a href="#s3" aria-label="Slide 3"></a><a href="#s4" aria-label="Slide 4"></a><a href="#s5" aria-label="Slide 5"></a><a href="#s6" aria-label="Slide 6"></a><a href="#s7" aria-label="Slide 7"></a><a href="#s8" aria-label="Slide 8"></a><a href="#s9" aria-label="Slide 9"></a>
+  <a href="#s1" aria-label="Slide 1"></a><a href="#s2" aria-label="Slide 2"></a><a href="#s3" aria-label="Slide 3"></a><a href="#s4" aria-label="Slide 4"></a><a href="#s5" aria-label="Slide 5"></a><a href="#s6" aria-label="Slide 6"></a><a href="#s7" aria-label="Slide 7"></a><a href="#s8" aria-label="Slide 8"></a><a href="#s9" aria-label="Slide 9"></a><a href="#s10" aria-label="Slide 10"></a>
 </nav>
 
 <section class="ov-slide" id="s1">
@@ -252,16 +260,41 @@
   </div>
 </section>
 
-<section class="ov-slide red" id="s9">
+<section class="ov-slide alt" id="s9">
+  <div class="ov-wrap">
+    <p class="ov-eyebrow">08 — Good to know</p>
+    <h2>Your questions, answered.</h2>
+    <div class="ov-faq">
+      <div class="ov-card"><h3>Do I need a new phone or number?</h3><p>No. We set up call diverting on your existing landline or mobile. Customers ring the number they always have.</p></div>
+      <div class="ov-card"><h3>What about my printer?</h3><p>The NeverMissed box connects to your kitchen ticket printer. No printer? Tell us and we can sort one out.</p></div>
+      <div class="ov-card"><h3>When does it answer?</h3><p>Every hour you’re open, holidays included. Text alerts to your phone are available too.</p></div>
+      <div class="ov-card"><h3>How does setup work?</h3><p>I come to your shop anywhere in Scotland, load your menu, test a live call, and you’re live the same afternoon.</p></div>
+      <div class="ov-card"><h3>How do I pay?</h3><p>Direct Debit or card through Stripe, set up at your visit. Nothing is taken until your free week ends.</p></div>
+      <div class="ov-card"><h3>Can I cancel?</h3><p>Yes. Say so in your free week and you pay nothing. After the 3-month minimum, one month’s notice ends it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ov-slide red" id="s10">
   <div class="ov-wrap">
     <p class="ov-eyebrow">Next step</p>
     <h2>Start your free week.</h2>
     <p class="ov-lead">Leave your details and I’ll ring you back within one working day. I set everything up in person and you’re live the same afternoon.</p>
     <div class="ov-ctas">
       <a class="btn-primary btn-wa" href="/nevermissed/#start" data-track="cta_click" data-track-props='{"label":"Start free week (overview)"}'>START MY FREE WEEK</a>
-      <a class="btn-secondary" href="https://wa.me/447836671372" data-track="cta_click" data-track-props='{"label":"WhatsApp (overview)"}'>WHATSAPP REHAN</a>
+      <a class="btn-secondary" href="/nevermissed/#demo" data-track="cta_click" data-track-props='{"label":"Live demo (overview end)"}'>HEAR THE LIVE DEMO</a>
     </div>
-    <p>Rehan Ali · Ravolution Ltd · rehan@ravolution.agency</p>
+    <div class="ov-links">
+      <a class="ov-link" href="https://wa.me/447836671372?text=Hi%20Rehan%2C%20I%27m%20interested%20in%20NeverMissed%20for%20my%20shop"><b>WhatsApp</b><span>07836 671372</span></a>
+      <a class="ov-link" href="mailto:rehan@ravolution.agency?subject=NeverMissed%20for%20my%20shop"><b>Email</b><span>rehan@ravolution.agency</span></a>
+      <a class="ov-link" href="/nevermissed/"><b>Full details</b><span>ravolution.agency/nevermissed</span></a>
+      <a class="ov-link" href="/insights/friday-night-phone-problem/"><b>See the working</b><span>How we work out missed-call costs</span></a>
+      <a class="ov-link" href="https://www.instagram.com/ravo1ution"><b>Instagram</b><span>@ravo1ution</span></a>
+      <a class="ov-link" href="https://www.facebook.com/profile.php?id=61587114134852"><b>Facebook</b><span>Ravolution</span></a>
+      <a class="ov-link" href="https://www.tiktok.com/@ravo1ution"><b>TikTok</b><span>@ravo1ution</span></a>
+      <a class="ov-link" href="/terms/#nevermissed-service-terms"><b>Terms</b><span>NeverMissed service terms</span></a>
+    </div>
+    <p class="ov-legal">Rehan Ali · Ravolution Ltd, registered in Scotland, SC864460 · <a href="/privacy/">Privacy</a> · <a href="/refunds/">Refunds</a></p>
   </div>
 </section>
 
