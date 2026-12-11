@@ -191,6 +191,7 @@
   <div class="ov-wrap">
     <p class="ov-eyebrow">03 — How it works</p>
     <h2>Three steps. Nothing new to learn.</h2>
+    <div class="box3d-wrap"><style>.box3d-wrap{position:relative;width:min(560px,100%);margin:0 auto}.box-3d{display:block;width:100%;aspect-ratio:16/10;cursor:grab;touch-action:pan-y}.box-3d:active{cursor:grabbing}.box3d-cap{text-align:center;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2);margin:4px 0 0}</style><canvas class="box-3d" role="img" aria-label="The NeverMissed box: a small silver case with a black NeverMissed lid. Drag to turn it."></canvas><p class="box3d-cap">The NeverMissed box · actual size about 9 × 7 cm · drag to turn</p></div>
     <div class="ov-cards">
       <div class="ov-card"><p class="ov-step">01</p><h3>Divert busy calls</h3><p>Busy or unanswered calls forward to NeverMissed. Customers ring the same number they always have.</p></div>
       <div class="ov-card"><p class="ov-step">02</p><h3>AI takes the order</h3><p>A friendly voice answers in your shop’s name, knows your full menu and prices, and reads the order back.</p></div>
@@ -363,5 +364,6 @@
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;d.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id);});}});},{threshold:.55});
 document.querySelectorAll('.ov-slide').forEach(function(s){io.observe(s);});})();
 </script>
+<script type="module" src="/js/box-3d.js?v=1"></script>
 </body>
 </html>
