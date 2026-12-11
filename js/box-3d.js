@@ -52,7 +52,9 @@ function start(cv) {
   const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
   cam.position.set(0, 2.6, 6.2); cam.lookAt(0, 0, 0);
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x3a332c, 1.1));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8178, 1.6));
+  const fill = new THREE.DirectionalLight(0xffffff, 1.6); fill.position.set(0, 1.5, 6); scene.add(fill);
+  const side = new THREE.DirectionalLight(0xffffff, 1.2); side.position.set(6, 1, 0); scene.add(side);
   const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 5, 4); scene.add(key);
   const rim = new THREE.DirectionalLight(0xffe2d0, 1.0); rim.position.set(-4, 2, -3); scene.add(rim);
 
