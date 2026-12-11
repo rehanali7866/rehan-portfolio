@@ -247,7 +247,33 @@ def cover_html(item: dict, cats: dict, author: str, big: bool = False) -> str:
     )
 
 
+PRICE_TBA = "Price at launch"
+
+
+def is_tba(item: dict) -> bool:
+    """Coming-soon guides and bundles show no price until they launch."""
+    return item.get("status") == "coming_soon"
+
+
+def public_data(data: dict) -> dict:
+    """Catalogue copy embedded in pages: prices removed from anything not on sale yet."""
+    import copy
+    out = copy.deepcopy(data)
+    live = {p["slug"] for p in out["products"] if p.get("status") == "live"}
+    for p in out["products"]:
+        if p.get("status") != "live":
+            for k in ("price_pence", "compare_at_pence"):
+                p.pop(k, None)
+    for b in out.get("bundles", []):
+        if not all(i in live for i in b.get("includes", [])):
+            for k in ("price_pence", "saving_pence"):
+                b.pop(k, None)
+    return out
+
+
 def price_html(item: dict) -> str:
+    if is_tba(item):
+        return f'<span class="price-tba">{PRICE_TBA}</span>'
     price = money(item["price_pence"])
     if item.get("compare_at_pence"):
         return f'<s class="price-was">{money(item["compare_at_pence"])}</s> <span class="price-now">{price}</span>'
@@ -262,7 +288,8 @@ def render_card(item: dict, cats: dict, author: str, provider: str = "none") -> 
     tag_attr = item["tagline"].lower()
     foot_badges = ""
     if item["kind"] == "bundle":
-        foot_badges += f'<span class="badge badge-bundle">BUNDLE · SAVE {money(item["saving_pence"])}</span>'
+        foot_badges += ('<span class="badge badge-bundle">BUNDLE</span>' if is_tba(item)
+                        else f'<span class="badge badge-bundle">BUNDLE · SAVE {money(item["saving_pence"])}</span>')
     meta_bits = []
     if item["kind"] == "product" and item["status"] != "live":
         meta_bits.append('In progress')
@@ -287,7 +314,7 @@ def render_card(item: dict, cats: dict, author: str, provider: str = "none") -> 
             f'<button type="button" class="btn-secondary btn-sm buy-add" '
             f'data-store-add data-id="{esc(item["slug"])}" data-kind="{item["kind"]}">+ Add to cart</button></div>'
         )
-    return f'''<li class="vault-card" data-cat="{esc(item["category"])}" data-status="{esc(item["status"])}" data-featured="{"true" if item["featured"] else "false"}" data-price="{item["price_pence"]}" data-title="{esc(title_attr)}" data-tagline="{esc(tag_attr)}" data-type="{item["kind"]}">
+    return f'''<li class="vault-card" data-cat="{esc(item["category"])}" data-status="{esc(item["status"])}" data-featured="{"true" if item["featured"] else "false"}" data-price="{"" if is_tba(item) else item["price_pence"]}" data-title="{esc(title_attr)}" data-tagline="{esc(tag_attr)}" data-type="{item["kind"]}">
   <a class="cover-link" href="{esc(href)}" aria-label="{esc(item["title"])}">{cover_html(item, cats, author)}</a>
   <div class="card-body">
     {foot_badges}<span class="card-cat">{esc(cat_name)}</span>
@@ -467,7 +494,7 @@ def build_catalogue(data: dict, cats: dict, items: list, layout: str, product_ht
         ],
     }
     json_ld = jsonld(breadcrumb_ld) + "\n" + jsonld(faq_ld)
-    scripts = json_block(data, "rvCatalogue")
+    scripts = json_block(public_data(data), "rvCatalogue")
 
     return render_layout(
         layout,
@@ -532,7 +559,7 @@ def build_category(slug: str, data: dict, cats: dict, items: list, layout: str, 
             {"@type": "ListItem", "position": 3, "name": cat["name"], "item": f"{SITE}/vaults/category/{slug}.html"},
         ],
     }
-    scripts = json_block(data, "rvCatalogue")
+    scripts = json_block(public_data(data), "rvCatalogue")
     return render_layout(
         layout,
         **slots,
@@ -613,11 +640,11 @@ def build_product(item: dict, data: dict, cats: dict, items: list, layout: str, 
             p = next(i for i in items if i["kind"] == "product" and i["slug"] == inc_slug)
             rows.append(
                 f'<li><a href="/vaults/product/{esc(inc_slug)}.html">{esc(p["title"])}</a>'
-                f'<span>{money(p["price_pence"])}</span></li>'
+                f'<span>{PRICE_TBA if is_tba(p) else money(p["price_pence"])}</span></li>'
             )
         get_list = f'<ul class="get-list bundle-includes">{"".join(rows)}</ul>'
         about_heading = "About this bundle"
-        about = (
+        about = f'<p>{esc(item["tagline"])}</p><p>Prices are confirmed when the guides launch.</p>' if is_tba(item) else (
             f'<p>{esc(item["tagline"])}</p>'
             f'<p>Bought separately these {len(item["includes"])} guides cost {money(item["compare_at_pence"])}. '
             f'As a bundle it is {money(item["price_pence"])} &mdash; a saving of {money(item["saving_pence"])}.</p>'
@@ -720,21 +747,21 @@ def build_product(item: dict, data: dict, cats: dict, items: list, layout: str, 
         "description": item["tagline"],
         "brand": {"@type": "Brand", "name": "Ravolution"},
         "url": f"{SITE}/vaults/product/{slug}.html",
-        "offers": {
+        **({} if is_tba(item) else {"offers": {
             "@type": "Offer",
             "price": f'{item["price_pence"] / 100:.2f}',
             "priceCurrency": data["config"]["currency"],
             "availability": "https://schema.org/InStock" if is_live else "https://schema.org/OutOfStock",
             "url": f"{SITE}/vaults/product/{slug}.html",
             "hasMerchantReturnPolicy": {"@id": f"{SITE}/refunds/#policy"},
-        },
+        }}),
     }
     if item.get("cover_image"):
         product_ld["image"] = f'{SITE}{item["cover_image"]}'
     json_ld = jsonld(product_ld) + "\n" + jsonld(breadcrumb_ld)
-    scripts = json_block(data, "rvCatalogue") + "\n" + json_block({
+    scripts = json_block(public_data(data), "rvCatalogue") + "\n" + json_block({
         "kind": item["kind"], "slug": slug, "title": item["title"],
-        "price_pence": item["price_pence"], "category": item["category"], "status": item["status"],
+        "price_pence": None if is_tba(item) else item["price_pence"], "category": item["category"], "status": item["status"],
     }, "rvProduct")
 
     return render_layout(
@@ -764,7 +791,7 @@ def build_cart(data: dict, layout: str, cart_html: str) -> str:
         f"{SITE}/vaults/cart.html",
         robots=True,
     )
-    scripts = json_block(data, "rvCatalogue")
+    scripts = json_block(public_data(data), "rvCatalogue")
     return render_layout(layout, **slots, JSON_LD="", KIND="cart", MAIN=main, AFTER_MAIN="", SCRIPTS=scripts)
 
 
@@ -800,7 +827,7 @@ def build_account(data: dict, layout: str, account_html: str) -> str:
         f"{SITE}/vaults/account/",
         robots=True,
     )
-    scripts = json_block(data, "rvCatalogue")
+    scripts = json_block(public_data(data), "rvCatalogue")
     return render_layout(layout, **slots, JSON_LD="", KIND="account", MAIN=main, AFTER_MAIN="", SCRIPTS=scripts)
 
 
@@ -812,7 +839,7 @@ def build_thanks(data: dict, layout: str, thanks_html: str) -> str:
         f"{SITE}/vaults/thanks/",
         robots=True,
     )
-    scripts = json_block(data, "rvCatalogue")
+    scripts = json_block(public_data(data), "rvCatalogue")
     return render_layout(layout, **slots, JSON_LD="", KIND="thanks", MAIN=main, AFTER_MAIN="", SCRIPTS=scripts)
 
 

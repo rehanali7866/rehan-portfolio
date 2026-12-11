@@ -155,8 +155,10 @@
 
     function sortList(list) {
       var copy = list.slice();
-      if (state.sort === 'price-asc') copy.sort(function (a, b) { return (+a.dataset.price) - (+b.dataset.price); });
-      else if (state.sort === 'price-desc') copy.sort(function (a, b) { return (+b.dataset.price) - (+a.dataset.price); });
+      // guides without a price yet (coming soon) always sort after priced ones
+      var pv = function (el, none) { return el.dataset.price === '' ? none : +el.dataset.price; };
+      if (state.sort === 'price-asc') copy.sort(function (a, b) { return pv(a, Infinity) - pv(b, Infinity); });
+      else if (state.sort === 'price-desc') copy.sort(function (a, b) { return pv(b, -1) - pv(a, -1); });
       else if (state.sort === 'title-asc') copy.sort(function (a, b) { return a.dataset.title.localeCompare(b.dataset.title); });
       else {
         copy = copy.map(function (el, i) { return { el: el, i: i }; })
@@ -402,6 +404,7 @@
       var inCartIds = lines.map(function (l) { return l.id; });
       var best = null, bestOverlap = 0;
       (data.bundles || []).forEach(function (b) {
+        if (b.price_pence == null) return; // not on sale yet
         var overlap = (b.includes || []).filter(function (s) { return inCartIds.indexOf(s) !== -1; }).length;
         var alreadyOwned = (b.includes || []).every(function (s) { return inCartIds.indexOf(s) !== -1; });
         if (overlap > 0 && !alreadyOwned && overlap > bestOverlap) { best = b; bestOverlap = overlap; }

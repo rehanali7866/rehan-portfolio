@@ -15,6 +15,11 @@
       "source": "/pay",
       "destination": "https://buy.stripe.com/3cI3cwcQ17xlcQL31J0Ba01",
       "permanent": false
+    },
+    {
+      "source": "/data/:path*",
+      "destination": "/vaults/",
+      "permanent": false
     }
   ],
   "headers": [
