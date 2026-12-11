@@ -35,6 +35,7 @@
     .ov{--gap:clamp(18px,3vw,32px)}
     .ov-slide{min-height:100svh;display:flex;align-items:center;padding:clamp(96px,12vh,140px) 0 clamp(56px,8vh,96px);scroll-margin-top:0}
     .ov-slide.dark{background:var(--ink);color:var(--white)}
+    .ov-slide.alt{background:var(--cream-2)}
     .ov-slide.red{background:var(--red);color:var(--white)}
     .ov-wrap{width:min(1180px,92vw);margin:0 auto;display:flex;flex-direction:column;gap:var(--gap)}
     .ov-eyebrow{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--red-text)}
@@ -54,10 +55,10 @@
     .dark .ov-card{background:#221e1a;box-shadow:none}
     .ov-step{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;letter-spacing:.12em;color:var(--red-text)}
     .dark .ov-step{color:#ff5a70}
-    .ov-mega{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(72px,16vw,200px);line-height:.9;letter-spacing:-.05em;color:#ff3b55}
+    .ov-mega{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(72px,16vw,200px);line-height:.9;letter-spacing:-.05em;color:var(--red-display)}
     .ov-pills{display:flex;flex-wrap:wrap;gap:10px}
-    .ov-pill{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border:1.5px solid rgba(244,246,251,.25);border-radius:999px;padding:10px 18px;color:var(--white)}
-    .ov-pill.hot{background:var(--red);border-color:var(--red)}
+    .ov-pill{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border:1.5px solid rgba(21,18,15,.3);border-radius:999px;padding:10px 18px;color:var(--ink)}
+    .ov-pill.hot{background:var(--red);border-color:var(--red);color:var(--white)}
     .ov-chat{display:flex;flex-direction:column;gap:10px;max-width:760px;width:100%}
     .ov-msg{border-radius:20px;padding:14px 20px;max-width:88%}
     .ov-msg small{display:block;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px;color:var(--dim)}
@@ -143,7 +144,7 @@
   <a href="#s1" aria-label="Slide 1"></a><a href="#s2" aria-label="Slide 2"></a><a href="#s3" aria-label="Slide 3"></a><a href="#s4" aria-label="Slide 4"></a><a href="#s5" aria-label="Slide 5"></a><a href="#s6" aria-label="Slide 6"></a><a href="#s7" aria-label="Slide 7"></a><a href="#s8" aria-label="Slide 8"></a><a href="#s9" aria-label="Slide 9"></a>
 </nav>
 
-<section class="ov-slide dark" id="s1">
+<section class="ov-slide" id="s1">
   <div class="ov-wrap">
     <p class="ov-eyebrow">NeverMissed · in 2 minutes</p>
     <h1>Your phone,<br><em>answered.</em></h1>
@@ -164,7 +165,7 @@
   </div>
 </section>
 
-<section class="ov-slide dark" id="s3">
+<section class="ov-slide alt" id="s3">
   <div class="ov-wrap">
     <p class="ov-eyebrow">02 — What it’s costing you</p>
     <p class="ov-mega">£1,200</p>
