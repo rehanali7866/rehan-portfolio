@@ -62,7 +62,7 @@ function start(cv) {
   // silver body: rounded rectangle extruded upwards
   const bodyGeo = new THREE.ExtrudeGeometry(roundedShape(W, D, R), { depth: H, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 3, curveSegments: 16 });
   bodyGeo.rotateX(-Math.PI / 2); bodyGeo.translate(0, -H / 2, 0);
-  const alu = new THREE.MeshStandardMaterial({ color: 0xc9ccd1, metalness: 0.85, roughness: 0.38 });
+  const alu = new THREE.MeshStandardMaterial({ color: 0xdadde2, metalness: 0.35, roughness: 0.42 });
   box.add(new THREE.Mesh(bodyGeo, alu));
 
   // black lid inset on top, with the label
