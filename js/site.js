@@ -804,11 +804,13 @@
 
     function refresh() {
       var banner = $('#consent');
-      var hide = document.body.classList.contains('menu-open') || targetVisible || !!(banner && !banner.hidden);
+      var notYet = (window.scrollY || window.pageYOffset || 0) < (window.innerHeight || 600) * 0.6;
+      var hide = notYet || document.body.classList.contains('menu-open') || targetVisible || !!(banner && !banner.hidden);
       cta.classList.toggle('is-hidden', hide);
       document.body.classList.toggle('has-sticky-cta', !!mq.matches && !hide);
     }
     stickyRefresh = refresh;
+    window.addEventListener('scroll', refresh, { passive: true });
 
     if (target && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {

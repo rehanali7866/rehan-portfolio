@@ -146,6 +146,7 @@
 .prose .estimate b{display:block;font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--red-text);margin-bottom:8px;}
 
 /* table (only wide element allowed to scroll) */
+.prose .table-wrap table{min-width:620px;}
 .prose .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:16px;border:1px solid var(--line);background:var(--cream-2);}
 .prose table{width:100%;min-width:520px;border-collapse:collapse;font-size:15px;line-height:1.5;}
 .prose caption{caption-side:top;text-align:left;padding:16px 20px 6px;font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--red-text);}

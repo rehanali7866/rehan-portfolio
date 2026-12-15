@@ -202,7 +202,7 @@
       "cover_title": "Answer Every Call",
       "cover_sub": "Building an AI Phone Receptionist",
       "tagline": "A voice agent that answers, captures the enquiry and texts back.",
-      "description": "A complete build guide for an AI phone receptionist, written from a system in daily use with small businesses. Covers designing the call flow, writing prompts that hold up against real callers, connecting the voice layer to a phone number, capturing and routing the enquiry, sending the follow-up text, handing over to a human, and what it costs to run per call. The last third is about failure: what breaks, how to hear about it before your customer does, and how to test against messy calls rather than tidy ones.",
+      "description": "A complete build guide for an AI phone receptionist, written from the system behind NeverMissed. Covers designing the call flow, writing prompts that hold up against real callers, connecting the voice layer to a phone number, capturing and routing the enquiry, sending the follow-up text, handing over to a human, and what it costs to run per call. The last third is about failure: what breaks, how to hear about it before your customer does, and how to test against messy calls rather than tidy ones.",
       "highlights": [
         "Full call flow design, from greeting to qualified enquiry to text follow-up",
         "Prompt patterns that survive interruptions, accents, background noise and rambling callers",

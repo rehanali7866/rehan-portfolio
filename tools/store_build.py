@@ -28,6 +28,8 @@ import json
 from html import escape as _esc
 from pathlib import Path
 
+REPO_ROOT_FOR_COVERS = Path(__file__).resolve().parent.parent
+
 SITE = "https://ravolution.agency"
 CATEGORY_ORDER = ["fitness", "wealth", "ai", "mindset", "health"]
 
@@ -198,6 +200,13 @@ def crumbs_html(parts) -> str:
     return f'<nav class="crumbs" aria-label="Breadcrumb">{"".join(bits)}</nav>'
 
 
+def cover_srcset(src: str) -> str:
+    small = src.replace("-1200.jpg", "-600.jpg")
+    if small == src or not (REPO_ROOT_FOR_COVERS / small.lstrip("/")).exists():
+        return f'src="{esc(src)}"'
+    return f'src="{esc(small)}" srcset="{esc(small)} 600w, {esc(src)} 1200w"'
+
+
 def cover_html(item: dict, cats: dict, author: str, big: bool = False) -> str:
     cat = cats.get(item["category"])
     accent = cat["accent"] if cat else "#3a342e"
@@ -207,12 +216,12 @@ def cover_html(item: dict, cats: dict, author: str, big: bool = False) -> str:
         if big:
             return (
                 f'<div class="{cls} cover--img" style="--accent:{esc(accent)}">'
-                f'<img src="{esc(item["cover_image"])}" alt="{esc(item["title"])} book cover" loading="eager" fetchpriority="high" decoding="async"/>'
+                f'<img {cover_srcset(item["cover_image"])} sizes="(max-width: 900px) 280px, 340px" alt="{esc(item["title"])} book cover" loading="eager" fetchpriority="high" decoding="async"/>'
                 f'<span class="cover__shine"></span></div>'
             )
         return (
             f'<div class="{cls} cover--img" style="--accent:{esc(accent)}" aria-hidden="true">'
-            f'<img src="{esc(item["cover_image"])}" alt="" loading="lazy" decoding="async"/>'
+            f'<img {cover_srcset(item["cover_image"])} sizes="(max-width: 720px) 45vw, 280px" alt="" loading="lazy" decoding="async"/>'
             f'<span class="cover__shine"></span></div>'
         )
     if item["kind"] == "bundle" and item["includes"]:
@@ -460,7 +469,7 @@ def build_catalogue(data: dict, cats: dict, items: list, layout: str, product_ht
             ("What format are the guides in?", "Every guide is a PDF, so it opens on any phone, tablet or laptop. Kindle readers can send it to their Kindle too."),
             ("What is the refund policy?", "Every guide carries a 30-day money-back guarantee. Request it on the <a href=\"/refunds/#refund-request\">Refunds page</a> or by email. Every request is checked personally, and once it is approved the money goes back to your original payment method, normally within 5 to 10 working days."),
             ("Can I buy more than one at a time?", "Yes, one after the other. Each guide checks out on its own through Stripe, so buy one, then come back for the next. Every guide lands in your inbox separately."),
-            (("When does checkout open?", "The catalogue is open to browse now. Checkout switches on at launch &mdash; join the waitlist above or <a href=\"/insights/#dispatch\">the Dispatch list</a> and you will get one email when it goes live.") if status == "preview" else ("Can I buy today?", "Yes. Any guide with a price and a Buy now button is available right now. Payment goes through Stripe and the download lands in your inbox straight after. Guides marked Coming soon have a Notify me button &mdash; one email the day each one lands.")),
+            (("When does checkout open?", "The catalogue is open to browse now. Checkout switches on at launch &mdash; join the waitlist above or <a href=\"/insights/#dispatch\">the Dispatch list</a> and you will get one email when it goes live.") if status == "preview" else ("Can I buy today?", "Yes. Any guide with a price and a Buy now button is available right now. Payment goes through Stripe and the download lands in your inbox straight after. Open any guide marked Coming soon and use the Notify me box on its page &mdash; one email the day each one lands.")),
         ]),
     )
 
@@ -490,7 +499,7 @@ def build_catalogue(data: dict, cats: dict, items: list, layout: str, product_ht
         "mainEntity": [
             {"@type": "Question", "name": "How do I get a guide after I buy it?", "acceptedAnswer": {"@type": "Answer", "text": "As soon as payment clears you get an email with a permanent PDF download link. If you lose it, Your Library can have it resent within one working day."}},
             {"@type": "Question", "name": "What is the refund policy?", "acceptedAnswer": {"@type": "Answer", "text": "Every guide carries a 30-day money-back guarantee. Request it on the Refunds page or by email. Every request is checked personally, and approved refunds go back to your original payment method within 5 to 10 working days."}},
-            ({"@type": "Question", "name": "When does checkout open?", "acceptedAnswer": {"@type": "Answer", "text": "The catalogue is open to browse now. Checkout switches on at launch; join the waitlist for one email when it goes live."}} if status == "preview" else {"@type": "Question", "name": "Can I buy today?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Any guide with a price and a Buy now button is available right now. Payment goes through Stripe and the download lands in your inbox straight after. Guides marked Coming soon have a Notify me button, one email the day each one lands."}}),
+            ({"@type": "Question", "name": "When does checkout open?", "acceptedAnswer": {"@type": "Answer", "text": "The catalogue is open to browse now. Checkout switches on at launch; join the waitlist for one email when it goes live."}} if status == "preview" else {"@type": "Question", "name": "Can I buy today?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Any guide with a price and a Buy now button is available right now. Payment goes through Stripe and the download lands in your inbox straight after. Open any guide marked Coming soon and use the Notify me box on its page, one email the day each one lands."}}),
         ],
     }
     json_ld = jsonld(breadcrumb_ld) + "\n" + jsonld(faq_ld)
@@ -537,7 +546,7 @@ def build_category(slug: str, data: dict, cats: dict, items: list, layout: str, 
         SHELVES=shelves,
         TRUST=trust_html(False) if n_live else "",
         FINAL_TEXT=("Pick the one thing you want to be better at by next month. Instant access, 30-day money-back guarantee." if n_live
-                    else "Nothing on this shelf is on sale yet. Browse the rest of the Vaults, or use Notify me on any guide above."),
+                    else "Nothing on this shelf is on sale yet. Browse the rest of the Vaults, or open any guide above and use Notify me on its page."),
     )
 
     title = f'{cat["name"]} · Ravolution Vaults'

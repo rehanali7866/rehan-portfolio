@@ -560,11 +560,15 @@
   /* ---------------------------------------------------------------- thanks page */
   function initThanks() {
     if (!$('.thanks-page')) return;
-    track('purchase', {});
+    var title = $('#thanksTitle');
     var box = $('#thanksDl'), status = $('#thanksDlStatus'), list = $('#thanksDlItems'), lead = $('#thanksLead');
     var sid = '';
     try { sid = new URLSearchParams(location.search).get('session_id') || ''; } catch (e) { /* old browser */ }
-    if (!box || !/^cs_(live|test)_[A-Za-z0-9]+$/.test(sid)) return;
+    if (!box || !/^cs_(live|test)_[A-Za-z0-9]+$/.test(sid)) {
+      if (title) title.innerHTML = 'Looking for your <em>download?</em>';
+      if (lead) lead.textContent = 'Your download link is in the email sent after payment. Lost it? Open Your Library and we will send it again.';
+      return;
+    }
     box.hidden = false;
     var tries = 0;
     function show(data) {
@@ -591,6 +595,8 @@
         list.appendChild(wrap);
       });
       status.textContent = 'Ready to download';
+      if (title) title.innerHTML = 'Paid. <em>Unlocked.</em>';
+      try { if (!sessionStorage.getItem('rv_buy_' + sid)) { sessionStorage.setItem('rv_buy_' + sid, '1'); track('purchase', {}); } } catch (e) { track('purchase', {}); }
       if (lead) lead.textContent = 'Thank you. Download below' + (data.email ? ', and a copy of the download link is on its way to ' + data.email : '') + '. Not in your inbox? Check spam and promotions.';
     }
     function fail(msg) {

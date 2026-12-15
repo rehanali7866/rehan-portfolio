@@ -220,7 +220,7 @@ section.store-how,section.store-faq{padding-top:0;}
 .crumbs span[aria-hidden]{opacity:.5;}
 
 /* ============ PDP (product page) ============ */
-.pdp{padding-top:56px;}
+.pdp{padding-top:calc(var(--nav-h) + 52px);}
 .pdp-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px;}
 .basket-link{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.08em;
   text-transform:uppercase;color:var(--ink);padding:10px 16px;min-height:44px;border-radius:100px;border:1px solid var(--line);
@@ -251,7 +251,7 @@ section.store-how,section.store-faq{padding-top:0;}
   letter-spacing:.06em;color:var(--dim-2);}
 @media (max-width:900px){
   .pdp-grid{grid-template-columns:1fr;gap:32px;}
-  .pdp-cover{position:static;max-width:280px;margin:0 auto;}
+  .pdp-cover{position:static;width:100%;max-width:280px;margin:0 auto;}
 }
 
 /* ============ PDP DETAIL / RELATED / FAQ ============ */
@@ -271,7 +271,7 @@ section.store-how,section.store-faq{padding-top:0;}
 .pdp-faq{padding-top:0;}
 
 /* ============ CART ============ */
-.cart-page{padding-top:56px;}
+.cart-page{padding-top:calc(var(--nav-h) + 52px);}
 .cart-head{margin-bottom:8px;}
 .cart-head h1{font-size:clamp(30px,4.4vw,48px);font-weight:700;}
 .cart-layout{display:grid;grid-template-columns:1fr 380px;gap:56px;align-items:start;margin-top:12px;}
