@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /previews/
 
 Sitemap: https://ravolution.agency/sitemap.xml
